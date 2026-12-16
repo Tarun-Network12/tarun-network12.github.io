@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun Kumar portfolio</title>
+<meta name="claude:search" content="A network engineer's portfolio told as a packet's journey. Scrolling moves a glowing packet from a phone to a cell tower, along fiber under the ocean, through a data center and firewall into a bank core, and a short card at each stop covers one step of the career. A journey map along the bottom shows every stop, with skills, certifications, contact and a full text version at the end. Cinematic 3D night scene with soft glow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03100c;--bg2:#08201a;--panel:#0b2a20;--line:#174334;--ink:#ecf6f0;--mute:#a3bfb1;--em:#2fd394;--em2:#00a86b;--pink:#ffd6e0;--ease:cubic-bezier(.22,.8,.2,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--em)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:28px;letter-spacing:-.01em}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(120,240,190,.25);background:rgba(8,34,26,.7);color:var(--ink);font-weight:700;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.btn:hover{border-color:var(--em);transform:translateY(-1px)}
+.btn.go{background:var(--pink);color:#2a0c15;border-color:var(--pink);box-shadow:0 10px 34px rgba(255,150,180,.28)}
+.btn.go:hover{background:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13.5px;padding:3px 10px;border-radius:999px;background:rgba(15,53,39,.85);color:#cfe8dc;border:1px solid rgba(47,211,148,.15)}
+.link{color:var(--em);background:none;border:0;padding:2px;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+
+/* 3D layer */
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.6s ease}
+body.ready #bg{opacity:1}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 95% at 60% 45%,transparent 55%,rgba(1,7,5,.65) 100%)}
+body.no3d .vig{background:radial-gradient(80% 70% at 70% 30%,#0e3a2c 0%,#06201a 45%,var(--bg) 100%)}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px max(16px,3vw);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand i{font-style:normal;color:var(--em)}
+.top .row{display:flex;gap:8px}
+
+/* hero */
+#story{position:relative;z-index:5}
+.ch{height:100vh;height:100svh;scroll-snap-align:start}
+.hero{position:relative;display:flex;align-items:center;padding:0 max(16px,5vw)}
+.hero .in{max-width:600px;transition:opacity .2s linear}
+.hero .k{color:var(--em);font-weight:600;font-size:16px;margin-bottom:12px}
+.hero h1{font-size:clamp(50px,7vw,96px);letter-spacing:-.035em;background:linear-gradient(100deg,#fff 15%,#b9f3d9 55%,var(--pink) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.hero .lede{font-size:clamp(17px,1.5vw,19.5px);color:#d3e6db;max-width:30em;margin:16px 0 24px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;max-width:560px}
+.stat b{display:block;font-size:30px;line-height:1;color:var(--pink)}
+.stat span{display:block;font-size:13.5px;color:var(--mute);line-height:1.3;margin-top:7px}
+.cue{margin-top:38px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.cue i{width:22px;height:34px;border:2px solid rgba(47,211,148,.55);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--pink);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}35%{opacity:1}100%{opacity:0;transform:translateY(11px)}}
+.hero .in>*{animation:rise 1s var(--ease) backwards}
+.hero .in>*:nth-child(2){animation-delay:.1s}.hero .in>*:nth-child(3){animation-delay:.2s}.hero .in>*:nth-child(4){animation-delay:.3s}.hero .in>*:nth-child(5){animation-delay:.4s}.hero .in>*:nth-child(6){animation-delay:.55s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* the stop card */
+.card{position:fixed;z-index:8;left:max(16px,5vw);top:50%;width:min(440px,calc(100vw - 32px));padding:28px 28px 24px;border-radius:24px;
+ background:linear-gradient(160deg,rgba(16,58,44,.7),rgba(3,18,12,.86));border:1px solid rgba(120,240,190,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+ transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.card.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.card>*{transition:opacity .5s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.card.out>*{opacity:0;transform:translateY(14px);transition-duration:.22s;transition-delay:0s}
+.card .k{color:var(--em);font-weight:600;font-size:15px;margin-bottom:8px}
+.card h2{font-size:clamp(36px,3.6vw,48px);margin:0 0 6px;letter-spacing:-.02em}
+.card .role{color:var(--mute);font-size:15.5px;margin-bottom:18px}
+.card .pts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.card .pts li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;align-items:baseline;font-size:16.5px;line-height:1.45;color:#e2f1e9}
+.card .pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 10px var(--em);transform:translateY(-1px)}
+.card .big{font-size:clamp(18px,1.6vw,21px);font-weight:800;overflow-wrap:anywhere;display:block;margin-bottom:14px}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.card .links .btn{min-height:44px;padding:0 16px}
+.card .more{font-size:15px;font-weight:600;text-decoration:none}
+.card .more:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips span{font-size:15px;padding:7px 13px;border-radius:12px;background:rgba(15,53,39,.85);border:1px solid rgba(47,211,148,.18)}
+.cr{display:grid;gap:10px;margin-bottom:16px}
+.cr div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.cr b{font-size:18px;color:var(--pink)}
+.cr span{font-size:15px;color:#d6e8de;line-height:1.35}
+
+/* journey map */
+.map{position:fixed;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);width:min(820px,calc(100vw - 32px));padding:14px 26px 12px;border-radius:20px;
+ background:rgba(3,18,12,.62);border:1px solid rgba(120,240,190,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .4s,transform .5s var(--ease)}
+body.past .map,body.past .card{opacity:0;pointer-events:none}
+.track{position:relative;height:30px;margin:0 6px}
+.track .ln,.track .fill{position:absolute;left:0;right:0;top:14px;height:2px;border-radius:2px;background:rgba(47,211,148,.2)}
+.track .fill{right:auto;width:0;background:linear-gradient(90deg,var(--em),var(--pink));box-shadow:0 0 12px rgba(47,211,148,.6)}
+.track button{position:absolute;top:0;width:30px;height:30px;margin-left:-15px;border:0;background:none;padding:0;display:grid;place-items:center}
+.track button::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid #2f6b55;transition:all .3s var(--ease)}
+.track button.past::after{background:var(--em);border-color:var(--em)}
+.track button.on::after{width:12px;height:12px;border-color:var(--pink);background:var(--pink)}
+.track .dot{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,214,224,.25),0 0 18px 4px rgba(255,170,200,.8);pointer-events:none}
+.names{position:relative;height:20px;margin:4px 6px 0;font-size:13px;color:var(--mute)}
+.names span{position:absolute;transform:translateX(-50%);white-space:nowrap;transition:color .3s}
+.names span:first-child{transform:none}.names span:last-child{transform:translateX(-100%)}
+.names span.on{color:var(--ink);font-weight:600}
+
+/* text version */
+#text{position:relative;z-index:6;background:var(--bg)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.tv-h{border-bottom:1px solid var(--line)}
+.tv-h p{max-width:46em;color:var(--mute)}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p{font-size:18px;max-width:38em}
+.focus{background:var(--panel);border-radius:18px;padding:24px}
+.focus h3{font-size:18px;margin-bottom:12px}
+.focus ul{margin:0;padding-left:20px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.hcard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.hcard .where{font-size:14px;color:var(--em);font-weight:600}
+.hcard p{margin:0;color:#d4e6dc}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:30px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job .meta h3{font-size:26px}
+.job .meta .t{color:var(--em);font-weight:700;margin-top:6px}
+.job .meta .d{color:var(--mute);font-size:15px;margin-top:4px}
+.job .sum{font-size:18px}
+.job h4{margin:16px 0 6px;font-size:15px;color:var(--pink)}
+.job ul{margin:0;padding-left:20px}
+.job li{margin:5px 0}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.sg{background:var(--panel);border-radius:18px;padding:22px}
+.sg h3{font-size:19px;margin-bottom:12px}
+.sg ul{list-style:none;margin:0;padding:0}
+.sg li{padding:7px 0;border-top:1px solid var(--line)}
+.sg li:first-child{border-top:0}
+.sg .u{display:block;font-size:13.5px;color:var(--mute)}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.creds .cred{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg)}
+.creds .cred .k{font-size:14px;color:var(--em);font-weight:700}
+.creds .cred b{display:block;font-size:24px;line-height:1.15;margin:6px 0}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.contact .big{font-size:clamp(24px,3.2vw,36px);font-weight:800;line-height:1.15}
+.contact dl{margin:0;display:grid;gap:14px}
+.contact dt{font-size:14px;color:var(--mute)}
+.contact dd{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+
+@media(max-width:860px){
+  .brand{font-size:16px}
+  .top .btn{min-height:40px;padding:0 14px;font-size:14.5px}
+  .hero{align-items:flex-end;padding-bottom:120px}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,16,12,.92) 0%,rgba(3,16,12,.65) 42%,rgba(3,16,12,0) 68%);pointer-events:none}
+  .hero .in{position:relative}
+  .hero h1{font-size:46px}
+  .hero .lede{font-size:16px;margin:10px 0 18px}
+  .cue{display:none}
+  .stats{gap:8px;margin-top:22px}
+  .stat b{font-size:22px}
+  .stat span{font-size:12px}
+  .card{left:16px;top:auto;bottom:96px;transform:none;padding:20px 20px 16px;max-height:calc(62svh - 96px);overflow:auto}
+  .card h2{font-size:34px}
+  .card .role{margin-bottom:12px;font-size:14.5px}
+  .card .pts{gap:7px;margin-bottom:12px}
+  .card .pts li{font-size:15px}
+  .chips span{font-size:13.5px;padding:5px 10px}
+  .map{bottom:12px;padding:10px 16px 8px}
+  .names span{display:none}
+  .names span.on{display:block}
+  .about,.contact,.job{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:861px){.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,16,12,.82) 0%,rgba(3,16,12,.5) 34%,rgba(3,16,12,0) 58%);pointer-events:none}.hero{position:relative}.hero .in{position:relative}}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.hero .in>*,.cue i::after{animation:none}.card,.card>*,#bg,.map{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vig"></div>
+
+<header class="top">
+  <a class="brand" href="#c-home">Tarun Kumar<i>.</i></a>
+  <div class="row">
+    <a class="btn" href="#text">Text version</a>
+    <button class="btn" type="button" data-stop="contact">Contact</button>
+  </div>
+</header>
+
+<main id="story">
+  <section class="ch hero" id="c-home">
+    <div class="in" id="heroIn">
+      <div class="k">Network Engineer in Chicago, IL</div>
+      <h1>Tarun Kumar</h1>
+      <p class="lede">8+ years keeping enterprise networks fast and secure across banking, telecom and enterprise IT. Scroll to follow one packet from a phone to a bank's core, one hop for each step of my career.</p>
+      <div class="acts"><button class="btn go" type="button" data-stop="aceteq">Send the packet</button><a class="btn" href="#text">Text version</a></div>
+      <div class="stats">
+        <div class="stat"><b>8+</b><span>years in networking</span></div>
+        <div class="stat"><b>4</b><span>companies</span></div>
+        <div class="stat"><b>10k+</b><span>users on my Zscaler policy</span></div>
+        <div class="stat"><b>50+</b><span>Catalyst switches deployed</span></div>
+      </div>
+      <div class="cue"><i></i>Scroll to send it</div>
+    </div>
+  </section>
+  <div id="chapters"></div>
+</main>
+
+<aside class="card" id="card" aria-live="polite"></aside>
+<nav class="map" id="map" aria-label="Journey stops">
+  <div class="track" id="track"><div class="ln"></div><div class="fill" id="fill"></div></div>
+  <div class="names" id="names"></div>
+</nav>
+
+<div id="text">
+  <section class="band tv-h"><div class="wrap"><h2>Tarun Kumar, the text version</h2><p>Everything from the journey, on one page. Network Engineer in Chicago, IL.</p></div></section>
+  <section class="band" id="about"><div class="wrap"><h2>About</h2><div class="about"><div id="aboutText"></div><div class="focus"><h3>What I'm good at</h3><ul id="focus"></ul></div></div></div></section>
+  <section class="band alt" id="highlights"><div class="wrap"><h2>Highlights</h2><div class="hl" id="hl"></div></div></section>
+  <section class="band" id="experience"><div class="wrap"><h2>Experience</h2><div id="jobs"></div></div></section>
+  <section class="band alt" id="skills"><div class="wrap"><h2>Skills</h2><div class="skillgrid" id="sk"></div></div></section>
+  <section class="band" id="credentials"><div class="wrap"><h2>Certifications and education</h2><div class="creds" id="creds"></div></div></section>
+  <section class="band alt" id="contact"><div class="wrap contact"><div><h2>Contact</h2><p class="big">Hiring for network or network security work? Let's talk.</p></div>
+    <dl><div><dt>Email</dt><dd><a href="mailto:tarunkumar.network@gmail.com">tarunkumar.network@gmail.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tarunkumar-network/" target="_blank" rel="noopener">linkedin.com/in/tarunkumar-network</a></dd></div><div><dt>Resume</dt><dd><a href="Tarun_Kumar_Resume.pdf" target="_blank" rel="noopener">Open the PDF</a></dd></div><div><dt>Based in</dt><dd>Chicago, IL</dd></div></dl></div></section>
+  <footer class="band"><div class="wrap">Tarun Kumar · Network Engineer · <a href="#c-home">Back to the journey</a></div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+/* ---------- content (all from the resume) ---------- */
+const EMAIL='tarunkumar.network@gmail.com';
+const ABOUT=['I started in ISP and NOC work, keeping a national WAN up for branch offices. Since then I\'ve moved into enterprise infrastructure, and today I own core and distribution architecture for a banking network.',
+ 'My home turf is routing and switching on Cisco and Arista, with OSPF, BGP and EIGRP doing the heavy lifting. On the security side I run Palo Alto, Check Point and Fortinet firewalls, plus Zscaler for Zero Trust access. I\'ve rolled out SD-WAN on Cisco Viptela and Meraki, and I\'m comfortable owning a network end to end.',
+ 'I care about the unglamorous parts too: clean MOPs, tested rollback plans, up to date Visio diagrams and clear updates to every team that depends on the network.'];
+const FOCUS=['Enterprise routing and switching','Firewall policy, NAT and HA','Zero Trust with Zscaler ZIA/ZPA','SD-WAN and branch modernization','F5 load balancing and wireless','Tier 2/3 troubleshooting and RCA','Change management and audit-ready docs'];
+const J={
+ aceteq:{c:'Aceteq',t:'Jr. Network Engineer',d:'May 2018 to July 2021 · India',
+  s:'Where the journey starts: remote routing, firewall and WAN support that kept branch offices online.',
+  did:['Configured and troubleshot Cisco routers for BGP, OSPF and EIGRP, including redistribution, route maps and ACLs.','Provided Tier 2 support for Check Point and Cisco ASA firewalls: backups, restores, policy, ACL and NAT updates.','Ran health checks and config management on F5 BIG-IP LTM/GTM.','Managed VPN and MPLS links across a national WAN so branch offices kept service.','Built Layer 2 on Catalyst 6500/4500 and Nexus 5K/7K: VLANs, 802.1q trunks, EtherChannel and spanning tree.','Hardened devices with AAA, SNMP ACLs, EIGRP MD5 and HSRP authentication.'],
+  st:['Cisco routers','BGP','OSPF','EIGRP','Check Point','Cisco ASA','F5 BIG-IP LTM/GTM','MPLS','Catalyst 6500/4500','Nexus 5K/7K']},
+ verizon:{c:'Verizon',t:'Network Engineer',d:'Aug 2021 to Dec 2022 · IL',
+  s:'Ran switch refreshes and site cutovers end to end, and was the Tier 2 escalation point for outages.',
+  did:['Deployed and validated 50+ Cisco Catalyst 9500 (core) and 9300 (access) switches against golden configs and design baselines.','Checked bills of materials before every refresh or IDF expansion: SKUs, optics, licensing and power budgets.','Ran data center to branch migrations and owned change execution: MOP, CAB presentation and rollback plans in ServiceNow.','Chased down VLAN mismatches, STP loops, BGP adjacency failures and asymmetric routing with CLI, Wireshark and NetFlow.','Administered Palo Alto PA-850 NGFWs and FortiGate firewalls through FortiManager.','Handled F5 BIG-IP LTM app cutovers, and deployed Zero Trust segmentation on Cisco ISE with some Aruba ClearPass.','Audited firewall rule bases to remove shadowed and unused rules.','Configured Aruba wireless with WPA2-Enterprise, and monitored with SolarWinds, SNMPv3 and Splunk.'],
+  st:['Catalyst 9500/9300','HSRP','BGP','Palo Alto PA-850','FortiGate','F5 BIG-IP LTM','Cisco ISE','Aruba ClearPass','Aruba wireless','Wireshark','NetFlow','SolarWinds','Splunk','Confluence']},
+ unisys:{c:'Unisys',t:'Network Engineer',d:'Feb 2023 to June 2025 · PA',
+  s:'Built and ran multi-site routing, switching and security, and helped modernize branches with SD-WAN.',
+  did:['Deployed Cisco routers (ASR 9K, GSR 12K, 7600, 7200) and switches, with OSPF, EIGRP and BGP tuned through route maps and distribution lists.','Built scalable core and distribution layers on Nexus 3000/5000/9000 across multiple sites.','Set up Meraki, Arista EOS and Aruba CX switches for branch and campus: VLANs, spanning tree and HA designs.','Supported a branch modernization pairing Zscaler with Viptela/Meraki SD-WAN to cut latency for core banking apps.','Implemented and troubleshot Palo Alto through Panorama, and tuned F5 BIG-IP LTM health checks and load balancing.','Rolled out MPLS and IPsec VPN between client sites and the central network.','Configured Cisco wireless controllers and APs, and ran non-disruptive firmware upgrades on Nexus 5K/7K.','Supported the on-prem to AWS migration with secure VPNs, Direct Connect and VPC configs.'],
+  st:['ASR 9K','Nexus 3K/5K/9K','Arista EOS','Aruba CX','Meraki','Viptela SD-WAN','Zscaler','Palo Alto','F5 BIG-IP LTM','MPLS','IPsec','Cisco WLC','tcpdump','AWS']},
+ capitalone:{c:'Capital One',t:'Network Engineer',d:'July 2025 to Present · Plano, TX',
+  s:'Own the core and distribution layers of a banking backbone, plus the firewall and Zero Trust estate around it.',
+  did:['Own core and distribution architecture on Cisco Nexus 9000 and Catalyst 9600/9500, running OSPF, BGP and EIGRP over NX-OS and IOS-XE.','Run the primary Palo Alto firewall estate through Panorama, with Check Point on a secondary segment: rule sets, prefix lists, IPsec/SSL VPN, NAT/PAT and HA clustering.','Keep Palo Alto rule bases optimised and compliant with PCI-DSS, ISO 27001 and NIST.','Administer Zscaler ZIA/ZPA for 10,000+ employees and vendors: web filtering, firewall, DLP and bandwidth policies.','Integrated Zscaler with Azure AD (SAML/SSO) for identity based Zero Trust access.','Handle Tier 3 escalations and CAB-approved changes with MOPs and validated rollback plans.','Monitor with SolarWinds Orion, Cisco Prime and ServiceNow, and lead RCA with security, cloud and app teams.','Help connect AWS to on-prem through secure VPNs, Direct Connect and VPC configs.'],
+  st:['Nexus 9000','Catalyst 9600/9500','OSPF','BGP','EIGRP','Palo Alto Panorama','Check Point','Zscaler ZIA/ZPA','Azure AD SSO','SolarWinds','ServiceNow','AWS Direct Connect','Visio']}};
+const H=[
+ {t:'Zero Trust for a bank workforce',w:'Capital One',p:'Zscaler ZIA/ZPA policy for 10,000+ employees and vendors, tied to Azure AD through SAML/SSO for identity based access to banking apps.',g:['Zscaler','Azure AD','DLP']},
+ {t:'Branch SD-WAN modernization',w:'Unisys',p:'Supported a branch refresh that paired Zscaler with Viptela and Meraki SD-WAN to cut latency for core banking applications.',g:['Viptela','Meraki','Zscaler']},
+ {t:'50+ switch rollout',w:'Verizon',p:'Deployed and validated over 50 Catalyst 9500 and 9300 switches against golden configs, checking VLANs, SVIs, HSRP and inter-VLAN routing before go-live.',g:['Catalyst 9500/9300','HSRP']},
+ {t:'On-prem to AWS',w:'Unisys and Capital One',p:'Stood up secure VPNs, Direct Connect and VPC configs connecting cloud resources to on-prem infrastructure.',g:['AWS Direct Connect','VPC','IPsec']}];
+const K=[
+ {n:'Routing and WAN',i:[['BGP, OSPF, EIGRP',['capitalone','unisys','aceteq']],['IS-IS, RIP',[]],['MPLS',['unisys','aceteq']],['SD-WAN (Cisco Viptela, Meraki)',['unisys']],['HSRP, VRRP, GLBP',['unisys','verizon','aceteq']],['IPv4 and IPv6',[]]]},
+ {n:'Switching',i:[['Cisco Nexus 2K to 9K',['capitalone','unisys','aceteq']],['Catalyst 8000 and 9200 to 9600',['capitalone','verizon']],['Arista EOS, Aruba CX, Meraki MS',['unisys']],['VLAN, VXLAN, inter-VLAN routing',['verizon','aceteq']],['EtherChannel, STP, RSTP, MSTP',['aceteq']]]},
+ {n:'Firewalls and security',i:[['Palo Alto (Panorama, GlobalProtect)',['capitalone','unisys','verizon']],['Check Point R80.40/R81',['capitalone','aceteq']],['Fortinet FortiGate, FortiManager',['verizon']],['Cisco ASA, Firepower',['aceteq']],['Juniper SRX',[]],['Zscaler ZIA/ZPA',['capitalone','unisys']],['IPsec, IKEv2, NAT/PAT, ACLs',['capitalone','unisys','aceteq']],['TACACS+, RADIUS, AAA',['aceteq']]]},
+ {n:'Load balancing, wireless and NAC',i:[['F5 BIG-IP LTM/GTM, iRules',['unisys','verizon','aceteq']],['Cisco wireless controllers',['unisys']],['Aruba APs and ClearPass',['verizon']],['Cisco ISE',['verizon']],['WPA2-Enterprise, SSID provisioning',['verizon']]]},
+ {n:'Monitoring and tools',i:[['SolarWinds NPM/NCM',['capitalone','verizon']],['Cisco Prime',['capitalone']],['Wireshark, tcpdump, NetFlow',['verizon','unisys']],['Splunk',['verizon']],['PRTG, Infoblox DDI',[]],['ServiceNow',['capitalone','unisys','verizon']],['Visio',['capitalone','unisys','verizon']]]},
+ {n:'Cloud and compliance',i:[['AWS Direct Connect, VPC',['capitalone','unisys']],['Azure AD SAML/SSO',['capitalone']],['PCI-DSS, ISO 27001, NIST',['capitalone']]]}];
+const CREDS=[['Certification','CCNA','Cisco Certified Network Associate'],['Certification','CCNP','Cisco Certified Network Professional'],['Education',"Master's in Computer Science Engineering",'University of North Texas, Denton, Texas']];
+
+const LINKEDIN='https://www.linkedin.com/in/tarunkumar-network/',RESUME='Tarun_Kumar_Resume.pdf';
+/* ---------- the journey ---------- */
+const STOPS=[
+ {id:'home',n:'Phone'},
+ {id:'aceteq',n:'Tower',place:'Cell tower and WAN backhaul',pts:['Cisco routing with BGP, OSPF and EIGRP','VPN and MPLS links across a national WAN','Tier 2 support for Check Point and Cisco ASA firewalls']},
+ {id:'verizon',n:'Ocean',place:'Subsea fiber',pts:['Deployed and validated 50+ Catalyst 9500 and 9300 switches','Owned data center to branch migrations and changes','Tier 2 escalation point for outages']},
+ {id:'unisys',n:'Data center',place:'Data center fabric',pts:['Core and distribution layers on Nexus 3000, 5000 and 9000','Branch SD-WAN pairing Zscaler with Viptela and Meraki','On-prem to AWS with secure VPNs and Direct Connect']},
+ {id:'capitalone',n:'Core',place:'Firewall and the bank core',pts:['Core architecture on Nexus 9000 and Catalyst 9600/9500','Primary Palo Alto firewall estate through Panorama','Zscaler Zero Trust for 10,000+ employees and vendors']},
+ {id:'skills',n:'Skills',place:'Every layer of the stack'},
+ {id:'certs',n:'Certs',place:'Credentials'},
+ {id:'contact',n:'Contact',place:'Delivered'}];
+const N=STOPS.length,idx=id=>STOPS.findIndex(s=>s.id===id);
+const $=id=>document.getElementById(id);
+const tags=a=>`<div class="tags">${a.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- text version ---------- */
+const usedAt=u=>u.length?`<span class="u">Used at: ${u.map(x=>`<button type="button" class="link" data-stop="${x}">${J[x].c}</button>`).join(', ')}</span>`:'';
+$('aboutText').innerHTML=ABOUT.map(p=>`<p>${p}</p>`).join('');
+$('focus').innerHTML=FOCUS.map(f=>`<li>${f}</li>`).join('');
+$('hl').innerHTML=H.map(h=>`<article class="hcard"><div class="where">${h.w}</div><h3>${h.t}</h3><p>${h.p}</p>${tags(h.g)}</article>`).join('');
+$('jobs').innerHTML=['capitalone','unisys','verizon','aceteq'].map(id=>{const j=J[id];return `<article class="job" id="t-${id}"><div class="meta"><h3>${j.c}</h3><div class="t">${j.t}</div><div class="d">${j.d}</div></div><div><p class="sum">${j.s}</p><h4>What I did</h4><ul>${j.did.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Stack</h4>${tags(j.st)}</div></article>`}).join('');
+$('sk').innerHTML=K.map(k=>`<div class="sg"><h3>${k.n}</h3><ul>${k.i.map(([s,u])=>`<li>${s}${usedAt(u)}</li>`).join('')}</ul></div>`).join('');
+$('creds').innerHTML=CREDS.map(c=>`<div class="cred"><div class="k">${c[0]}</div><b>${c[1]}</b><span class="mute">${c[2]}</span></div>`).join('');
+
+/* ---------- story sections, card, map ---------- */
+$('chapters').innerHTML=STOPS.slice(1).map(s=>`<section class="ch" id="c-${s.id}" aria-label="${s.n}"></section>`).join('');
+const secs=STOPS.map(s=>$('c-'+s.id));
+function cardHTML(i){const s=STOPS[i],k=`<div class="k">Hop ${i} of ${N-1} · ${s.place}</div>`;let b;
+  if(J[s.id]){const j=J[s.id];b=`<h2>${j.c}</h2><div class="role">${j.t} · ${j.d}</div><ul class="pts">${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul><a class="more" href="#t-${s.id}">See the full role</a>`}
+  else if(s.id==='skills')b=`<h2>Every layer</h2><div class="role">Routing to firewalls to cloud</div><div class="chips">${K.map(k=>`<span>${k.n}</span>`).join('')}</div><a class="more" href="#skills">Every skill and where I used it</a>`;
+  else if(s.id==='certs')b=`<h2>Certified</h2><div class="role">Cisco certified, UNT trained</div><div class="cr">${CREDS.map(c=>`<div><b>${c[1].startsWith('Master')?"Master's":c[1]}</b><span>${c[1].startsWith('Master')?c[1]+', '+c[2].split(',')[0]:c[2]}</span></div>`).join('')}</div>`;
+  else b=`<h2>Packet delivered</h2><div class="role">Hiring for network or network security work? Send an ACK.</div><a class="big" href="mailto:${EMAIL}">${EMAIL}</a><div class="links"><button class="btn go" type="button" id="copy">Copy email</button><a class="btn" href="${RESUME}" target="_blank" rel="noopener">Resume PDF</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div><p class="mute" style="margin:0"><span id="copied" role="status"></span> Based in Chicago, IL.</p>`;
+  const d=document.createElement('div');d.innerHTML=k+b;[...d.children].forEach((c,n)=>c.style.setProperty('--i',n));return d.innerHTML.replace(/^/,'')}
+const card=$('card');let shown=-1,want=-1,busy=false;
+function setCard(i){want=i;if(busy||i===shown)return;
+  if(i<1){card.classList.remove('on');shown=i;return}
+  if(shown<1||still){card.innerHTML=cardHTML(i);[...card.children].forEach((c,n)=>c.style.setProperty('--i',n));card.classList.add('out');card.classList.add('on');shown=i;requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('out')));return}
+  busy=true;card.classList.add('out');
+  setTimeout(()=>{const w=want;busy=false;if(w<1){card.classList.remove('on');shown=w;card.classList.remove('out');return}
+    card.innerHTML=cardHTML(w);[...card.children].forEach((c,n)=>c.style.setProperty('--i',n));shown=w;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{card.classList.remove('out');if(want!==shown)setCard(want)}))},230)}
+$('track').insertAdjacentHTML('beforeend',STOPS.map((s,i)=>`<button type="button" data-stop="${s.id}" style="left:${i/(N-1)*100}%" aria-label="${s.n}"></button>`).join('')+'<div class="dot" id="dot"></div>');
+$('names').innerHTML=STOPS.map((s,i)=>`<span style="left:${i/(N-1)*100}%">${s.n}</span>`).join('');
+const stopBtns=[...$('track').querySelectorAll('button')],names=[...$('names').children];
+const goTo=id=>{const i=idx(id);if(i<0)return;scrollTo({top:secs[i].getBoundingClientRect().top+scrollY,behavior:still?'auto':'smooth'})};
+const copyEmail=()=>{navigator.clipboard.writeText(EMAIL).then(()=>{$('copied').textContent='Copied'}).catch(()=>{$('copied').textContent='Copy is blocked here, select the address above'})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(b){e.preventDefault();goTo(b.dataset.stop);return}if(e.target.closest('#copy'))copyEmail()});
+
+/* scroll to story progress */
+let tops=[];
+function measure(){tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)}
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-((-2*x+2)**3)/2};
+function progress(){const y=scrollY;if(!tops.length)measure();
+  if(y<=tops[0])return 0;
+  for(let i=0;i<N-1;i++){if(y<tops[i+1]){const f=(y-tops[i])/(tops[i+1]-tops[i]);return i+ease((f-.08)/.84)}}
+  return N-1}
+let lastHop=-2;
+function ui(t){const p=t/(N-1)*100;$('fill').style.width=p+'%';$('dot').style.left=p+'%';
+  $('heroIn').style.opacity=Math.max(0,1-t*2.2).toFixed(3);
+  document.body.classList.toggle('past',scrollY>tops[N-1]+innerHeight*.45);
+  const i=Math.min(N-1,Math.round(t));if(i===lastHop)return;lastHop=i;
+  stopBtns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('past',k<i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  names.forEach((n,k)=>n.classList.toggle('on',k===i));
+  setCard(i)}
+addEventListener('resize',measure);addEventListener('load',measure);measure();
+
+/* ---------- 3D ---------- */
+let has3D=false;
+try{const c=document.createElement('canvas');has3D=!!(window.THREE&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){}
+const flat=()=>{document.body.classList.add('no3d');addEventListener('scroll',()=>ui(progress()),{passive:true});ui(progress())};
+if(!has3D)flat();
+else{
+try{
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),H3=(r,g,b,k)=>new T.Color(r*k,g*k,b*k);
+const mob=()=>innerWidth<860;
+const cv=$('bg');
+const renderer=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+let PR=Math.min(mob()?1.25:1.5,devicePixelRatio||1);
+renderer.setPixelRatio(PR);renderer.setSize(innerWidth,innerHeight,false);
+const scene=new T.Scene();
+const AIR=new T.Color(0x03140f),SEA=new T.Color(0x03303a),FOG=new T.Color();
+scene.fog=new T.FogExp2(AIR.clone(),.011);
+const camera=new T.PerspectiveCamera(mob()?60:48,innerWidth/innerHeight,.1,900);
+const hdr=renderer.capabilities.isWebGL2&&!!renderer.extensions.get('EXT_color_buffer_float');
+let composer=null;
+try{
+  const w=innerWidth*PR,h=innerHeight*PR;
+  const rt=hdr?new T.WebGLMultisampleRenderTarget(w,h,{type:T.HalfFloatType,format:T.RGBAFormat}):new T.WebGLRenderTarget(w,h,{type:T.UnsignedByteType,format:T.RGBAFormat});
+  composer=new T.EffectComposer(renderer,rt);
+  composer.addPass(new T.RenderPass(scene,camera));
+  composer.addPass(new T.UnrealBloomPass(new T.Vector2(8,8),hdr?.75:.55,.55,hdr?.97:.8));
+}catch(e){composer=null}
+
+const UT={value:0};
+const fogU=o=>Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog),o);
+const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+function n2(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=hs(xi,yi),b=hs(xi+1,yi),c=hs(xi,yi+1),d=hs(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+/* ---------- terrain ---------- */
+function gH(x,z){
+  let h=.5+n2(x*.06,z*.06)*1.1+n2(x*.17,z*.17)*.35;
+  h+=2.6*Math.exp(-((x-24)**2+(z+4)**2)/70);
+  h+=sm(-58,-100,z)*(5+n2(x*.035,z*.035)*24+n2(x*.1,z*.1)*4);
+  const dc=sm(144,154,x)*(1-sm(246,256,x))*(1-sm(16,26,Math.abs(z)));
+  h+=(.5-h)*dc;
+  const sea=sm(55,66,x)*(1-sm(135,147,x));
+  h+=((-13+n2(x*.08,z*.08)*2.6)-h)*sea;
+  return h;
+}
+{
+  let g=new T.PlaneGeometry(340,150,mob()?150:230,mob()?64:96);g.rotateX(-Math.PI/2);g.translate(105,0,-30);
+  g=g.toNonIndexed();
+  const p=g.attributes.position,col=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++)p.setY(i,gH(p.getX(i),p.getZ(i)));
+  g.computeVertexNormals();
+  for(let i=0;i<p.count;i+=3){
+    const y=(p.getY(i)+p.getY(i+1)+p.getY(i+2))/3,x=p.getX(i),z=p.getZ(i),j=.8+hs(x*.37,z*.53)*.4;
+    let c;
+    if(y<-2)c=[.035,.15,.16];
+    else if(y<.42)c=[.09,.17,.14];
+    else if(y<5)c=[.035,.12,.075];
+    else{const k=Math.min(1,(y-5)/22);c=[.045+k*.1,.1+k*.12,.09+k*.13]}
+    for(let v=0;v<3;v++){col[(i+v)*3]=c[0]*j;col[(i+v)*3+1]=c[1]*j;col[(i+v)*3+2]=c[2]*j}
+  }
+  g.setAttribute('color',new T.BufferAttribute(col,3));
+  scene.add(new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true})));
+}
+scene.add(new T.HemisphereLight(0x4f8fb0,0x07160f,.95));
+const moonL=new T.DirectionalLight(0xa8ccff,.85);moonL.position.set(-60,80,-120);scene.add(moonL);
+
+/* ---------- sky, stars, moon ---------- */
+const skyM=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{uHor:{value:AIR.clone()}},
+  vertexShader:`varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 uHor;varying vec3 vD;void main(){float y=max(vD.y,0.);vec3 c=mix(uHor*1.15,vec3(.004,.016,.014),pow(y,.42));c+=vec3(0.,.05,.04)*exp(-y*10.);gl_FragColor=vec4(c,1.);}`});
+const sky=new T.Mesh(new T.SphereGeometry(420,32,16),skyM);sky.renderOrder=-2;scene.add(sky);
+let stars;{
+  const n=1800,ps=new Float32Array(n*3),cs=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const u=rnd()*Math.PI*2,y=.06+rnd()*.94,r=Math.sqrt(1-y*y);ps.set([Math.cos(u)*r*400,y*400,Math.sin(u)*r*400],i*3);
+    const k=rnd()<.07?2.4:.35+rnd()*.6,t=rnd();cs.set(t<.15?[k,.85*k,.9*k]:[.8*k,.95*k,k],i*3)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(ps,3));g.setAttribute('color',new T.BufferAttribute(cs,3));
+  stars=new T.Points(g,new T.PointsMaterial({size:1.6,sizeAttenuation:false,vertexColors:true,fog:false,depthWrite:false}));stars.renderOrder=-1;scene.add(stars);
+}
+function radTex(stops){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);stops.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
+const moon=new T.Sprite(new T.SpriteMaterial({map:radTex([[0,'#fff'],[.42,'#eef6ff'],[.47,'rgba(200,230,255,.5)'],[.6,'rgba(120,200,190,.08)'],[1,'rgba(0,0,0,0)']]),color:H3(1,1,1,1.5),fog:false,depthWrite:false,transparent:true}));
+moon.scale.set(30,30,1);scene.add(moon);
+const MDIR=V(-.28,.3,-1).normalize();
+
+/* ---------- city ---------- */
+{
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,256);
+  for(let i=0;i<16;i++)for(let j=0;j<16;j++){const r=rnd();if(r<.2){x.fillStyle=r<.04?'#9ff5d0':r<.1?'#ffd6e0':'#ffc98a';x.globalAlpha=.45+rnd()*.55;x.fillRect(i*16+4,j*16+4,8,9)}}
+  const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;
+  const P=[],N=[],U=[],tops=[];
+  for(let k=0;k<90;k++){
+    const bx=-70+rnd()*84,bz=-24-rnd()*34;if(Math.hypot(bx-24,bz+4)<10||Math.hypot(bx-31,bz+9)<5)continue;
+    const w=2+rnd()*3.4,d=2+rnd()*3.4,h=3+rnd()*rnd()*20+(bx<-18?7*rnd():0);
+    const g=new T.BoxGeometry(w,h,d).toNonIndexed(),base=gH(bx,bz)-.5;g.translate(bx,base+h/2,bz);
+    const u=g.attributes.uv,ox=Math.floor(rnd()*16)/16,oy=Math.floor(rnd()*16)/16;
+    for(let i=0;i<u.count;i++){const f=Math.floor(i/6);if(f===2||f===3){u.setXY(i,.01,.01);continue}u.setXY(i,u.getX(i)*(f<2?d:w)/11+ox,u.getY(i)*h/11+oy)}
+    P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);U.push(...u.array);
+    if(h>14)tops.push(V(bx,base+h+.3,bz));
+  }
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));
+  scene.add(new T.Mesh(g,new T.MeshLambertMaterial({color:0x1b322b,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.85})));
+  const rm=new T.MeshBasicMaterial({color:H3(1,.15,.12,2.4)}),rg=new T.SphereGeometry(.16,8,6);
+  tops.forEach(p=>{const m=new T.Mesh(rg,rm);m.position.copy(p);scene.add(m)});
+}
+
+/* ---------- labels ---------- */
+function label(text,col,h){
+  const c=document.createElement('canvas'),x=c.getContext('2d');x.font='700 40px ui-monospace,Menlo,Consolas,monospace';
+  const w=Math.ceil(x.measureText(text).width)+56;c.width=w;c.height=72;
+  x.font='700 40px ui-monospace,Menlo,Consolas,monospace';x.fillStyle='rgba(3,22,15,.72)';x.strokeStyle=col;x.lineWidth=3;
+  x.beginPath();x.moveTo(36,4);x.lineTo(w-36,4);x.arc(w-36,36,32,-Math.PI/2,Math.PI/2);x.lineTo(36,68);x.arc(36,36,32,Math.PI/2,Math.PI*1.5);x.fill();x.stroke();
+  x.fillStyle=col;x.textBaseline='middle';x.fillText(text,28,38);
+  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthWrite:false,transparent:true,color:H3(1,1,1,1.05)}));
+  s.scale.set(h*w/72,h,1);scene.add(s);return s;
+}
+
+/* ---------- phone ---------- */
+const phone=new T.Group();phone.position.set(0,1.95,3);phone.rotation.y=-.38;scene.add(phone);
+let scrTex;{
+  const c=document.createElement('canvas');c.width=384;c.height=800;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,'#0f4433');g.addColorStop(.6,'#06231a');g.addColorStop(1,'#020c08');x.fillStyle=g;x.fillRect(0,0,384,800);
+  const F='ui-monospace,Menlo,monospace',S='system-ui,Segoe UI,Helvetica,Arial,sans-serif';
+  x.fillStyle='#ecf6f0';x.font='700 26px '+F;x.fillText('9:41',30,54);x.font='700 20px '+F;x.fillText('5G',268,54);
+  for(let i=0;i<4;i++){x.fillStyle='#2fd394';x.fillRect(306+i*14,54-9-i*7,9,9+i*7)}
+  const ag=x.createLinearGradient(112,170,272,330);ag.addColorStop(0,'#2fd394');ag.addColorStop(1,'#ffd6e0');
+  x.fillStyle=ag;x.beginPath();x.arc(192,250,82,0,Math.PI*2);x.fill();
+  x.fillStyle='#04140e';x.font='800 70px '+S;x.textAlign='center';x.fillText('TK',192,274);
+  x.fillStyle='#ffffff';x.font='800 42px '+S;x.fillText('Tarun Kumar',192,398);
+  x.fillStyle='#a3d9c2';x.font='500 25px '+S;x.fillText('Network Engineer',192,440);x.fillText('Chicago, IL',192,474);
+  x.fillStyle='rgba(47,211,148,.12)';x.strokeStyle='rgba(47,211,148,.6)';x.lineWidth=2;x.beginPath();x.rect(34,548,316,150);x.fill();x.stroke();
+  x.textAlign='left';x.fillStyle='#ffd6e0';x.font='700 21px '+F;x.fillText('PACKET READY',56,590);
+  x.fillStyle='#cfe8dc';x.font='500 19px '+F;x.fillText('dst: the bank core',56,624);
+  x.fillStyle='#174334';x.fillRect(56,652,272,10);const pg=x.createLinearGradient(56,0,328,0);pg.addColorStop(0,'#2fd394');pg.addColorStop(1,'#ffd6e0');x.fillStyle=pg;x.fillRect(56,652,190,10);
+  x.fillStyle='#ecf6f0';x.globalAlpha=.6;x.fillRect(132,760,120,6);
+  scrTex=new T.CanvasTexture(c);
+}
+{
+  const bg=new T.BoxGeometry(1.05,2.1,.1);
+  phone.add(new T.Mesh(bg,new T.MeshStandardMaterial({color:0x0b1512,metalness:.6,roughness:.35})));
+  const s=new T.Mesh(new T.PlaneGeometry(.96,2.0),new T.MeshBasicMaterial({map:scrTex,color:H3(1,1,1,.92),fog:false}));s.position.z=.052;phone.add(s);
+  phone.add(new T.LineSegments(new T.EdgesGeometry(bg),new T.LineBasicMaterial({color:H3(.2,.95,.62,1.7)})));
+}
+const pRing=new T.Mesh(new T.TorusGeometry(.95,.03,8,64),new T.MeshBasicMaterial({color:H3(1,.62,.76,2.3),transparent:true}));pRing.rotation.x=Math.PI/2;pRing.position.set(0,.68,3);scene.add(pRing);
+const pRing2=pRing.clone();pRing2.material=pRing.material.clone();scene.add(pRing2);
+
+/* ---------- cell tower ---------- */
+const TB=V(24,gH(24,-4),-4),TH=14,ANT=V(24,TB.y+12.8,-3.45);
+const steel=new T.MeshStandardMaterial({color:0x7a948a,metalness:.6,roughness:.45});
+function beam(a,b,r,m,par){const d=new T.Vector3().subVectors(b,a),L=d.length(),ms=new T.Mesh(new T.CylinderGeometry(r,r,L,6),m);ms.position.copy(a).addScaledVector(d,.5);ms.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());par.add(ms);return ms}
+const tower=new T.Group();tower.position.copy(TB);scene.add(tower);
+let beacon;{
+  const cs=[[-1,-1],[1,-1],[1,1],[-1,1]],wd=y=>1.3-1.0*(y/TH),L=[];
+  cs.forEach(([a,b])=>beam(V(a*1.3,0,b*1.3),V(a*.3,TH,b*.3),.075,steel,tower));
+  for(let k=0;k<7;k++){const y0=k*TH/7,y1=(k+1)*TH/7,w0=wd(y0),w1=wd(y1);
+    for(let i=0;i<4;i++){const A=cs[i],B=cs[(i+1)%4];
+      L.push(A[0]*w0,y0,A[1]*w0,B[0]*w1,y1,B[1]*w1,B[0]*w0,y0,B[1]*w0,A[0]*w1,y1,A[1]*w1,A[0]*w1,y1,A[1]*w1,B[0]*w1,y1,B[1]*w1)}}
+  const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(L,3));
+  tower.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:0x6c9a88})));
+  beam(V(0,TH-.2,0),V(0,TH+1.8,0),.06,steel,tower);
+  const pm=new T.MeshStandardMaterial({color:0xdfe9e4,metalness:.2,roughness:.6});
+  for(let i=0;i<3;i++){const a=i*Math.PI*2/3+.5,m=new T.Mesh(new T.BoxGeometry(.34,1.8,.12),pm);m.position.set(Math.sin(a)*.62,12.8,Math.cos(a)*.62);m.rotation.y=a;tower.add(m)}
+  const pl=new T.Mesh(new T.TorusGeometry(.7,.05,6,24),steel);pl.rotation.x=Math.PI/2;pl.position.y=11.8;tower.add(pl);
+  for(let i=0;i<2;i++){const d=new T.Mesh(new T.CylinderGeometry(.48,.48,.2,20),pm);d.rotation.z=Math.PI/2;d.rotation.y=i?2.2:-.6;d.position.set(i?-.55:.6,9.4-i*1.3,.2);tower.add(d)}
+  beacon=new T.Mesh(new T.SphereGeometry(.17,10,8),new T.MeshBasicMaterial({color:H3(1,.12,.1,3)}));beacon.position.y=TH+1.95;tower.add(beacon);
+}
+const sigRings=[0,1,2].map(i=>{const m=new T.Mesh(new T.TorusGeometry(1,.03,6,48),new T.MeshBasicMaterial({color:H3(.2,1,.65,2),transparent:true,blending:T.AdditiveBlending,depthWrite:false}));m.position.copy(ANT);m.rotation.x=Math.PI/2;scene.add(m);return m});
+function hut(x,z,w,d,h,ry){const g=new T.Group(),b=gH(x,z)-.2;g.position.set(x,b,z);g.rotation.y=ry||0;
+  const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:0x2a3d37,roughness:.9}));m.position.y=h/2;g.add(m);
+  const s=new T.Mesh(new T.BoxGeometry(w*.7,.12,.04),new T.MeshBasicMaterial({color:H3(.2,1,.65,2)}));s.position.set(0,h*.72,d/2+.03);g.add(s);
+  const dl=new T.Mesh(new T.BoxGeometry(.5,1,.04),new T.MeshBasicMaterial({color:H3(1,.75,.5,1.1)}));dl.position.set(w*.28,.5,d/2+.03);g.add(dl);
+  scene.add(g);return g}
+hut(30.5,-9,3.2,2.4,2.2,-.3);hut(52,-4,2.6,2,1.8,.2);hut(151,-5,2.8,2.2,2,0);
+
+
+/* ---------- fiber route ---------- */
+const C2=[[25,-3.4],[30,-1],[38,1.5],[47,2],[55,1],[60,.5],[64,0],[70,0],[80,-1],[92,-1.5],[106,0],[118,1],[128,.5],[136,0],[142,0],[148,0],[154,0],[157.6,0]];
+const route=[];{
+  const flat=new T.CatmullRomCurve3(C2.map(([x,z])=>V(x,0,z)),false,'centripetal');
+  for(let i=0;i<=260;i++){const p=flat.getPoint(i/260);p.y=gH(p.x,p.z)+.24;route.push(p)}
+  route.push(V(158.8,1.4,0),V(160,3.1,0));
+  for(let x=163;x<=195;x+=4)route.push(V(x,3.4,0));
+  route.push(V(197.5,3.2,0),V(199.3,2.7,0));
+}
+const cable=new T.CatmullRomCurve3(route,false,'centripetal');
+const cableM=new T.ShaderMaterial({fog:true,uniforms:fogU({uT:UT,uP:{value:-1},uPA:{value:0},uAck:{value:-1},uAckA:{value:0}}),
+  vertexShader:`varying float vU;
+#include <fog_pars_vertex>
+void main(){vU=uv.x;vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+  fragmentShader:`uniform float uT,uP,uPA,uAck,uAckA;varying float vU;
+#include <fog_pars_fragment>
+void main(){vec3 c=vec3(.03,.3,.2)*(1.+uAckA*.6);
+float d=fract(vU*240.-uT*.8);c+=vec3(.25,1.7,1.1)*smoothstep(0.,.06,d)*(1.-smoothstep(.12,.2,d))*.85;
+float tr=uP-vU;c+=vec3(2.6,1.2,1.6)*step(0.,tr)*(1.-smoothstep(0.,.07,tr))*uPA*1.3;
+c+=vec3(3.,1.8,2.2)*exp(-pow(tr*600.,2.))*uPA;
+c+=vec3(1.3,3.2,2.1)*exp(-pow((vU-uAck)*40.,2.))*uAckA;
+gl_FragColor=vec4(c,1.);
+#include <fog_fragment>
+}`});
+scene.add(new T.Mesh(new T.TubeGeometry(cable,mob()?900:1500,.1,6,false),cableM));
+const CS=cable.getSpacedPoints(2000);
+{ // repeaters on the seabed
+  const rm=new T.MeshStandardMaterial({color:0x5b6f69,metalness:.6,roughness:.4});
+  [78,94,112,128].forEach(x=>{let b=0,bd=1e9;CS.forEach((p,i)=>{const d=Math.abs(p.x-x);if(d<bd){bd=d;b=i}});
+    const p=CS[b],q=CS[Math.min(2000,b+3)],m=new T.Mesh(new T.CylinderGeometry(.26,.26,1.3,12),rm);m.position.copy(p);m.quaternion.setFromUnitVectors(V(0,1,0),q.clone().sub(p).normalize());scene.add(m);
+    const l=new T.Mesh(new T.SphereGeometry(.08,8,6),new T.MeshBasicMaterial({color:H3(1,.6,.75,3)}));l.position.copy(p).add(V(0,.3,0));scene.add(l)});
+}
+
+/* ---------- ocean ---------- */
+const water=new T.Mesh((()=>{const g=new T.PlaneGeometry(104,170,mob()?60:104,mob()?90:150);g.rotateX(-Math.PI/2);g.translate(101,0,-35);return g})(),
+  new T.ShaderMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,fog:true,extensions:{derivatives:true},
+  uniforms:fogU({uT:UT,uMoon:{value:MDIR}}),
+  vertexShader:`uniform float uT;varying vec3 vW;
+#include <fog_pars_vertex>
+void main(){vec3 p=position;p.y+=sin(p.x*.35+uT*1.1)*.13+sin(p.z*.5-uT*.8)*.1+sin((p.x+p.z)*.9+uT*1.7)*.05;
+vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+  fragmentShader:`uniform vec3 uMoon;uniform float uT;varying vec3 vW;
+#include <fog_pars_fragment>
+void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));if(n.y<0.)n=-n;vec3 v=normalize(cameraPosition-vW);vec3 c;float a;
+if(cameraPosition.y>0.){float f=pow(1.-max(dot(n,v),0.),4.);c=mix(vec3(.004,.045,.05),vec3(.06,.22,.2),f);vec3 r=reflect(-v,n);c+=vec3(1.7,1.9,2.1)*pow(max(dot(r,uMoon),0.),260.)*.9;a=.72;}
+else{float s=sin(vW.x*1.3+uT)*sin(vW.z*1.1-uT*.7);c=vec3(.07,.4,.42)*(.75+.5*s)+vec3(.3,.9,.8)*pow(max(s,0.),6.)*.8;a=.92;}
+gl_FragColor=vec4(c,a);
+#include <fog_fragment>
+}`}));
+water.renderOrder=2;scene.add(water);
+const shaftM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,uniforms:{uT:UT,uA:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float uT,uA;varying vec2 vUv;void main(){float e=sin(vUv.x*3.1416);float a=pow(vUv.y,1.6)*e*e*(.6+.4*sin(uT*.7+vUv.x*5.))*uA;gl_FragColor=vec4(vec3(.25,.8,.75)*a,1.);}`});
+const shafts=[];for(let i=0;i<9;i++){const m=new T.Mesh(new T.PlaneGeometry(2+rnd()*2.5,15),shaftM);m.position.set(74+rnd()*58,-7,-9+rnd()*12);m.rotation.z=.12;shafts.push(m);scene.add(m)}
+{
+  const n=mob()?900:1700,ps=new Float32Array(n*3);for(let i=0;i<n;i++)ps.set([62+rnd()*80,-13+rnd()*12.5,-18+rnd()*32],i*3);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(ps,3));
+  scene.add(new T.Points(g,new T.PointsMaterial({size:.07,color:H3(.6,1,.9,1.3),transparent:true,opacity:.75,depthWrite:false})));
+}
+const FISH=70,fishG=new T.ConeGeometry(.11,.48,5);fishG.rotateZ(-Math.PI/2);
+const fish=new T.InstancedMesh(fishG,new T.MeshStandardMaterial({color:0xa9d4cb,emissive:0x0c3d35,metalness:.8,roughness:.3}),FISH);scene.add(fish);
+const fishD=[...Array(FISH)].map(()=>({r:3.5+rnd()*4,y:-9.5+rnd()*4,o:rnd()*6.28,s:.25+rnd()*.15,z:rnd()*2-1}));
+
+
+/* ---------- data center ---------- */
+const floorM=new T.ShaderMaterial({fog:true,uniforms:fogU({uT:UT}),
+  vertexShader:`varying vec3 vW;
+#include <fog_pars_vertex>
+void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+  fragmentShader:`uniform float uT;varying vec3 vW;
+#include <fog_pars_fragment>
+void main(){vec2 g=abs(fract(vW.xz*.5)-.5);float l=1.-smoothstep(0.,.035,min(g.x,g.y));
+float aisle=1.-smoothstep(1.,1.9,abs(vW.z));float run=exp(-pow(fract(vW.x*.04-uT*.35)-.5,2.)*90.)*aisle;
+vec3 c=vec3(.012,.045,.035)+vec3(.1,.9,.6)*l*.5+vec3(.2,1.2,.8)*run*.35;
+gl_FragColor=vec4(c,1.);
+#include <fog_fragment>
+}`});
+{const f=new T.Mesh(new T.PlaneGeometry(38,20),floorM);f.rotation.x=-Math.PI/2;f.position.set(174,.62,0);scene.add(f)}
+const RZ=[2.45,-2.45,6.05,-6.05],RX=[];for(let x=159.5;x<188;x+=.9)RX.push(x);
+const racks=new T.InstancedMesh(new T.BoxGeometry(.84,2.2,1),new T.MeshStandardMaterial({color:0x0e1c18,metalness:.5,roughness:.5}),RZ.length*RX.length);
+{const o=new T.Object3D();let k=0;RZ.forEach(z=>RX.forEach(x=>{o.position.set(x,.62+1.1,z);o.updateMatrix();racks.setMatrixAt(k++,o.matrix)}));scene.add(racks)}
+const LPR=mob()?10:15,LED=RZ.length*RX.length*LPR,leds=new T.InstancedMesh(new T.BoxGeometry(.07,.03,.02),new T.MeshBasicMaterial(),LED),ledC=[];
+{const o=new T.Object3D(),c=new T.Color();let k=0;
+  RZ.forEach(z=>{const fz=Math.abs(z)<3?z-Math.sign(z)*.515:z+Math.sign(z)*.515;RX.forEach(x=>{for(let j=0;j<LPR;j++){
+    o.position.set(x-.3+rnd()*.6,.62+.25+rnd()*1.8,fz);o.updateMatrix();leds.setMatrixAt(k,o.matrix);
+    const r=rnd(),b=r<.7?[.2,1,.6]:r<.9?[.7,.95,1]:r<.98?[1,.62,.2]:[1,.5,.65];c.setRGB(b[0]*2.4,b[1]*2.4,b[2]*2.4);ledC.push(c.clone());leds.setColorAt(k,c);k++}})});
+  scene.add(leds)}
+{
+  const sm2=new T.MeshBasicMaterial({color:H3(.2,1,.65,1.8)}),wm=new T.MeshBasicMaterial({color:H3(.75,.95,1,1.15)});
+  RZ.forEach(z=>{const fz=Math.abs(z)<3?z-Math.sign(z)*.5:z+Math.sign(z)*.5,s=new T.Mesh(new T.BoxGeometry(28.6,.04,.04),sm2);s.position.set(173.5,.62+2.22,fz);scene.add(s)});
+  [-4.2,4.2,0].forEach(z=>{const s=new T.Mesh(new T.BoxGeometry(30,.06,.22),wm);s.position.set(173.5,6,z);scene.add(s)});
+  const trayM=new T.MeshStandardMaterial({color:0x22332e,metalness:.6,roughness:.5});
+  const t=new T.Mesh(new T.BoxGeometry(33,.08,.6),trayM);t.position.set(176.5,3.12,0);scene.add(t);
+  [161,169,177,185].forEach(x=>{[-.3,.3].forEach(dz=>beam(V(x,3.1,dz),V(x,6,dz),.025,trayM,scene))});
+}
+
+
+/* firewall */
+const fwM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{uT:UT,uF:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float uT,uF;varying vec2 vUv;
+void main(){vec2 p=vUv*vec2(16.,9.)*.95;vec2 r=vec2(1.,1.732),h=r*.5,a=mod(p,r)-h,b=mod(p-h,r)-h,g=dot(a,a)<dot(b,b)?a:b;
+float d=max(dot(abs(g),normalize(r)),abs(g.x));float e=smoothstep(.41,.49,d);
+float sc=exp(-pow((vUv.y-fract(uT*.22))*10.,2.));
+float fade=smoothstep(0.,.08,vUv.x)*smoothstep(1.,.92,vUv.x)*smoothstep(0.,.05,vUv.y)*smoothstep(1.,.9,vUv.y);
+float al=(e*(.2+sc*.45+uF*.9)+sc*.05+uF*.18)*fade;
+gl_FragColor=vec4(vec3(1.,.45,.2)*(1.25+uF*1.6)*al,1.);}`});
+{const g=new T.Mesh(new T.PlaneGeometry(15,8.6),fwM);g.rotation.y=Math.PI/2;g.position.set(190.6,.62+4.3,0);scene.add(g);
+  const fm=new T.MeshBasicMaterial({color:H3(1,.45,.2,2.2)});
+  [[0,8.62,15.2,.12],[0,.62,15.2,.12]].forEach(([_,y,w,t])=>{const m=new T.Mesh(new T.BoxGeometry(t,t,w),fm);m.position.set(190.6,y,0);scene.add(m)});
+  [-7.55,7.55].forEach(z=>{const m=new T.Mesh(new T.BoxGeometry(.12,8,.12),fm);m.position.set(190.6,4.62,z);scene.add(m)})}
+
+
+/* core */
+const core=new T.Group();core.position.set(201,.62,0);scene.add(core);
+let coreR1,coreR2;{
+  const dm=new T.MeshStandardMaterial({color:0x0d1b17,metalness:.6,roughness:.4});
+  const pl=new T.Mesh(new T.BoxGeometry(4.6,.3,3.6),dm);pl.position.y=.15;core.add(pl);
+  for(let i=0;i<4;i++){const c=new T.Mesh(new T.BoxGeometry(3.6,.86,2.8),dm);c.position.y=.3+.5+i*.98;core.add(c);
+    const s=new T.Mesh(new T.BoxGeometry(3.2,.05,.03),new T.MeshBasicMaterial({color:i%2?H3(1,.55,.7,2.4):H3(.2,1,.65,2.4)}));s.position.set(0,c.position.y+.22,1.42);core.add(s);
+    for(let j=0;j<10;j++){const l=new T.Mesh(new T.BoxGeometry(.08,.05,.02),new T.MeshBasicMaterial({color:H3(.4,1,.8,rnd()<.5?2.5:.6)}));l.position.set(-1.4+j*.31,c.position.y-.12,1.42);core.add(l)}}
+  coreR1=new T.Mesh(new T.TorusGeometry(3.3,.05,8,96),new T.MeshBasicMaterial({color:H3(.2,1,.65,2.4)}));coreR1.position.y=2.6;core.add(coreR1);
+  coreR2=new T.Mesh(new T.TorusGeometry(2.7,.04,8,96),new T.MeshBasicMaterial({color:H3(1,.55,.7,2.4)}));coreR2.position.y=2.6;core.add(coreR2);
+  const bm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{uT:UT},
+    vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform float uT;varying vec2 vUv;void main(){float a=pow(1.-vUv.y,2.2)*(.55+.45*sin(vUv.y*30.-uT*3.));gl_FragColor=vec4(vec3(.2,1.,.7)*a*.35,1.);}`});
+  const b=new T.Mesh(new T.CylinderGeometry(.9,1.7,34,32,1,true),bm);b.position.y=4.4+17;core.add(b);
+  const pl2=new T.PointLight(0x40ffb0,1.6,16,2);pl2.position.y=3.5;core.add(pl2);
+}
+
+
+/* skills: the stack */
+const plates=[];{
+  const pg=new T.BoxGeometry(6.4,.08,4),eg=new T.EdgesGeometry(pg);
+  K.forEach((k,i)=>{const g=new T.Group();g.position.set(216,3+i*1.65,0);
+    g.add(new T.Mesh(pg,new T.MeshBasicMaterial({color:i%2?0xffa6c0:0x2fd394,transparent:true,opacity:.1,depthWrite:false})));
+    g.add(new T.LineSegments(eg,new T.LineBasicMaterial({color:i%2?H3(1,.55,.7,1.9):H3(.2,1,.65,1.9)})));
+    scene.add(g);plates.push(g);})
+}
+/* certs: badges */
+const badges=[];{
+  CREDS.forEach((c,i)=>{const g=new T.Group();g.position.set(230+i*4,4.6,0);
+    const hx=new T.Mesh(new T.CylinderGeometry(1.65,1.65,.24,6),new T.MeshStandardMaterial({color:0x0d241c,metalness:.6,roughness:.35}));hx.rotation.x=Math.PI/2;hx.rotation.y=Math.PI/2;g.add(hx);
+    const cv2=document.createElement('canvas');cv2.width=cv2.height=256;const x=cv2.getContext('2d');
+    const gr=x.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'#0f4433');gr.addColorStop(1,'#051a13');x.fillStyle=gr;x.fillRect(0,0,256,256);
+    x.textAlign='center';x.fillStyle=i===2?'#ffd6e0':'#ffffff';const big=i===2?'UNT':c[1];x.font='800 '+(big.length>3?62:70)+'px system-ui,Helvetica,Arial,sans-serif';x.fillText(big,128,140);
+    x.fillStyle='#7ff0c2';x.font='700 22px ui-monospace,Menlo,monospace';x.fillText(i===2?"MASTER'S":'CISCO',128,182);
+    const f=new T.Mesh(new T.CircleGeometry(1.42,6),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv2),color:H3(1,1,1,1.15)}));f.position.z=.125;g.add(f);
+    const eg=new T.EdgesGeometry(new T.CylinderGeometry(1.7,1.7,.26,6));const e=new T.LineSegments(eg,new T.LineBasicMaterial({color:i===2?H3(1,.55,.7,2.2):H3(.2,1,.65,2.2)}));e.rotation.x=Math.PI/2;e.rotation.y=Math.PI/2;g.add(e);
+    scene.add(g);badges.push(g)});
+}
+
+/* ---------- the packet ---------- */
+const pk=new T.Group();scene.add(pk);
+pk.add(new T.Mesh(new T.SphereGeometry(.18,20,14),new T.MeshBasicMaterial({color:H3(1,.6,.75,3.4),fog:false})));
+const shell=new T.Mesh(new T.SphereGeometry(.42,20,14),new T.MeshBasicMaterial({color:H3(1,.5,.7,1),transparent:true,opacity:.22,blending:T.AdditiveBlending,depthWrite:false,fog:false}));pk.add(shell);
+pk.add(new T.PointLight(0xff9fc0,2.4,13,2));
+const TRL=70,trP=new Float32Array(TRL*3),trA=new Float32Array(TRL);for(let i=0;i<TRL;i++)trA[i]=1-i/TRL;
+const trG=new T.BufferGeometry();trG.setAttribute('position',new T.BufferAttribute(trP,3));trG.setAttribute('aA',new T.BufferAttribute(trA,1));
+const trM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uS:{value:1}},
+  vertexShader:`attribute float aA;uniform float uS;varying float vA;void main(){vA=aA;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=uS*(2.+aA*16.)*(10./max(-mv.z,1.));gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d)*vA*vA;gl_FragColor=vec4(vec3(2.4,1.1,1.5)*a,1.);}`});
+const trail=new T.Points(trG,trM);trail.frustumCulled=false;scene.add(trail);
+
+/* packet path through every hop */
+const PP=[V(0,3.45,3.25),V(7,8.5,1.5),V(15,12.4,-1.2),ANT.clone(),V(24.9,TB.y+6.5,-3.7),V(25,TB.y+1,-3.5)];
+const PA=[0,3];
+const stepI=Math.max(1,Math.round(route.length/70));
+for(let i=0;i<route.length;i+=stepI){const p=route[i].clone();p.y+=.32;PP.push(p);if(PA.length===2&&p.x>=104)PA.push(PP.length-1);if(PA.length===3&&p.x>=171)PA.push(PP.length-1)}
+PP.push(V(198.6,3.05,0));PA.push(PP.length-1);
+PP.push(V(205,5.6,0),V(213,6.4,0),V(216,7.6,0));PA.push(PP.length-1);
+PP.push(V(222,6.9,.8),V(228,5.4,1.2),V(234,4.7,1.25));PA.push(PP.length-1);
+PP.push(V(237,6.2,1.1));PA.push(PP.length-1);
+const pkC=new T.CatmullRomCurve3(PP,false,'centripetal');
+
+/* ---------- camera keyframes ---------- */
+const CK=[
+ [[0,2.2,10],[0,1.85,3]],[[6,4,14],[12,4,0]],[[10,9.5,22],[24,9.6,-4]],[[34,5,12],[48,1,0]],[[52,4,9],[62,-2,0]],[[66,1.2,8],[72,-6,0]],
+ [[78,-5,9],[88,-11,0]],[[92,-8.6,8.5],[102,-12,0]],[[122,-9,8],[134,-10,0]],[[140,-1,9],[150,0,0]],[[150,4,12],[164,1,0]],
+ [[161,7,14],[172,2.5,0]],[[178,2.6,.5],[190,3,0]],[[177,8,17.5],[196.5,3.6,0]],[[203,8,15],[214,7.5,0]],[[207,11.5,16],[217.5,7.2,0]],
+ [[231.5,5.6,19],[234,4.6,0]],[[238,26,40],[140,3,-10]]];
+const CA=[0,2,7,11,13,15,16,17];
+const camP=new T.CatmullRomCurve3(CK.map(k=>V(...k[0])),false,'centripetal'),camL=new T.CatmullRomCurve3(CK.map(k=>V(...k[1])),false,'centripetal');
+const seg=(t,A,n)=>{const i=Math.min(Math.floor(t),A.length-2),f=Math.max(0,t-i);return Math.min(1,(A[i]+(A[i+1]-A[i])*f)/(n-1))};
+
+/* ---------- loop ---------- */
+let mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
+function resize(){const w=innerWidth,h=innerHeight;PR=Math.min(mob()?1.25:1.5,devicePixelRatio||1);renderer.setPixelRatio(PR);renderer.setSize(w,h,false);
+  camera.aspect=w/h;camera.fov=mob()?60:48;camera.updateProjectionMatrix();if(composer){composer.setPixelRatio(PR);composer.setSize(w,h)}measure()}
+addEventListener('resize',resize);
+let tS=progress(),tV=0,side=0,last=performance.now(),first=true,flash=0,lastPX=0,blinkT=0;
+for(let i=0;i<TRL;i++)trP.set(PP[0].toArray(),i*3);
+const tmpP=V(0,0,0),tmpL=V(0,0,0),C=new T.Color();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;UT.value+=dt;const time=UT.value;
+  const t=progress();if(still||window.__snap){tS=t;tV=0}else{for(let k=0;k<4;k++){const h=dt/4;tV+=(42*(t-tS)-13*tV)*h;tS+=tV*h}if(Math.abs(t-tS)<1e-4&&Math.abs(tV)<1e-3){tS=t;tV=0}}ui(tS);
+  const M=mob(),w=innerWidth,h=innerHeight;
+  // camera
+  const s=seg(tS,CA,CK.length);camP.getPoint(s,tmpP);camL.getPoint(s,tmpL);
+  if(M){const cc=Math.max(0,1-Math.abs(tS-4));tmpL.x+=3*cc;tmpP.x+=3*cc;const cb=Math.max(0,1-Math.abs(tS-6));tmpP.sub(tmpL).multiplyScalar(1.22+.25*cb).add(tmpL)}
+  mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
+  if(!M&&!still){tmpP.x+=mx*.7;tmpP.y-=my*.4}
+  camera.position.copy(tmpP);camera.lookAt(tmpL);
+  const tgt=M?0:1;side+=(tgt-side)*Math.min(1,dt*2.5);
+  camera.setViewOffset(w,h,-side*w*.15,M?h*.15:0,w,h);
+  // underwater blend and fog
+  const cy=camera.position.y,uw=sm(.5,-.5,cy);
+  FOG.copy(AIR).lerp(SEA,uw);scene.fog.color.copy(FOG);
+  scene.fog.density=((.011+(.0034-.011)*sm(12,55,cy))*(1-uw)+.042*uw)*(1-.62*sm(6.2,7,tS))*(M?1-.55*sm(5.2,6,tS):1);
+  renderer.setClearColor(FOG);skyM.uniforms.uHor.value.copy(AIR);
+  sky.visible=stars.visible=moon.visible=uw<.5;
+  sky.position.copy(camera.position);stars.position.copy(camera.position);moon.position.copy(camera.position).addScaledVector(MDIR,380);
+  // packet
+  const ps=seg(tS,PA,PP.length);pkC.getPoint(ps,pk.position);
+  const dist=camera.position.distanceTo(pk.position);pk.scale.setScalar(Math.max(1,dist/16)*(1+.08*Math.sin(time*6)));
+  shell.material.opacity=.18+.08*Math.sin(time*4);trM.uniforms.uS.value=Math.max(1,dist/16);
+  trP[0]=pk.position.x;trP[1]=pk.position.y;trP[2]=pk.position.z;
+  {const k=Math.min(1,dt*32);for(let i=TRL-1;i>0;i--){for(let j=0;j<3;j++)trP[i*3+j]+=(trP[i*3-3+j]-trP[i*3+j])*k}}
+  trG.attributes.position.needsUpdate=true;
+  // packet on the cable
+  let bi=-1,bd=.8;if(pk.position.x>24&&pk.position.x<200){for(let i=0;i<CS.length;i+=2){const d=CS[i].distanceToSquared(pk.position);if(d<bd){bd=d;bi=i}}}
+  cableM.uniforms.uP.value=bi<0?cableM.uniforms.uP.value:bi/2000;cableM.uniforms.uPA.value+=((bi<0?0:1)-cableM.uniforms.uPA.value)*Math.min(1,dt*4);
+  const ack=sm(6.55,7,tS);cableM.uniforms.uAckA.value=ack;cableM.uniforms.uAck.value=1.05-((time*.16)%1.15);
+  // firewall flash when the packet crosses it
+  if((lastPX<190.6)!==(pk.position.x<190.6))flash=1;lastPX=pk.position.x;flash=Math.max(0,flash-dt*1.4);fwM.uniforms.uF.value=flash;
+  // phone, tower, rings
+  phone.position.y=1.95+Math.sin(time*1.3)*.06;phone.rotation.y=-.38+Math.sin(time*.5)*.05;
+  [pRing,pRing2].forEach((r,i)=>{const f=(time*.45+i*.5)%1;r.scale.setScalar(.7+f*.8);r.material.opacity=1-f});
+  sigRings.forEach((r,i)=>{const f=(time*.4+i/3)%1;r.scale.setScalar(1+f*4.5);r.material.opacity=(1-f)*.9});
+  beacon.visible=(time%1.6)<.8;
+  // data center life
+  blinkT+=dt;if(blinkT>.07){blinkT=0;for(let k=0;k<(M?30:60);k++){const i=Math.floor(Math.random()*LED);C.copy(ledC[i]);if(Math.random()<.45)C.multiplyScalar(.12);leds.setColorAt(i,C)}leds.instanceColor.needsUpdate=true}
+  coreR1.rotation.set(Math.PI/2+Math.sin(time*.4)*.25,time*.6,0);coreR2.rotation.set(Math.PI/2-.4+Math.cos(time*.5)*.2,-time*.8,0);
+  plates.forEach((p,i)=>{p.rotation.y=Math.sin(time*.35+i*.6)*.12;p.position.x=216+Math.sin(time*.5+i)*.12});
+  badges.forEach((b,i)=>{b.rotation.y=Math.sin(time*.6+i*1.4)*.35;b.position.y=4.6+Math.sin(time*1.1+i)*.12});
+  // under the sea
+  if(uw>0||(camera.position.x>55&&camera.position.x<150&&cy<14)){
+    shaftM.uniforms.uA.value=uw*.9;shafts.forEach(m=>m.rotation.y=Math.atan2(camera.position.x-m.position.x,camera.position.z-m.position.z));
+    const o=new T.Object3D();fishD.forEach((f,i)=>{const a=f.o+time*f.s;o.position.set(100+Math.cos(a)*f.r*1.6,f.y+Math.sin(a*2+i)*.3,-4+Math.sin(a)*f.r+f.z);o.rotation.set(0,Math.atan2(-Math.cos(a)*f.r,-Math.sin(a)*f.r*1.6),0);o.updateMatrix();fish.setMatrixAt(i,o.matrix)});fish.instanceMatrix.needsUpdate=true;
+  }
+  if(composer)composer.render();else renderer.render(scene,camera);
+  if(first){first=false;document.body.classList.add('ready')}
+}
+window.__dbg=()=>({t:tS,fog:scene.fog.density,cy:camera.position.y,pk:pk.position.toArray().map(v=>+v.toFixed(1)),cam:camera.position.toArray().map(v=>+v.toFixed(1)),PA,np:PP.length});
+requestAnimationFrame(frame);
+}catch(err){console.error(err);document.body.classList.add('no3d');addEventListener('scroll',()=>ui(progress()),{passive:true});ui(progress())}
+
+}
+}
+</script>
+</body>
+</html>
